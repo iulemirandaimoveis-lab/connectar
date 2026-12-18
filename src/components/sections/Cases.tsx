@@ -1,7 +1,7 @@
 import { ViewTransition } from "react";
 import Link from "next/link";
 import type { Route } from "next";
-import { CaseArt } from "@/components/CaseArt";
+import { CaseShots } from "@/components/CaseShots";
 import { cases, formatLaunch, type Case } from "@/data/cases";
 
 export function Cases() {
@@ -13,8 +13,8 @@ export function Cases() {
             Tudo o que está no ar, fomos nós.
           </h2>
           <p className="max-w-[38ch] text-ash">
-            {cases.length} produtos, cada um com a própria marca. As cores de cada painel são as do
-            produto; o fio âmbar é o nosso.
+            {cases.length} produtos, cada um com a própria marca. As telas são capturas reais de
+            produção; as cores de cada painel são as do produto.
           </p>
         </div>
 
@@ -115,11 +115,11 @@ function Plate({ c, index }: { c: Case; index: number }) {
         className="relative order-1 block min-h-[38svh] md:order-2 md:col-span-7 md:min-h-0"
       >
         <ViewTransition name={`art-${c.slug}`} share="morph" default="none">
-          <div className="absolute inset-3 overflow-hidden rounded-[1.25rem] md:inset-4">
-            <CaseArt c={c} className="h-full w-full" />
+          <div className="absolute inset-3 md:inset-5 md:bottom-8">
+            <CaseShots c={c} priority={index === 0} />
           </div>
         </ViewTransition>
-        <span className="absolute right-8 top-7 font-display text-sm tabular-nums opacity-60">
+        <span className="absolute right-8 top-6 z-10 hidden font-display text-sm tabular-nums opacity-60">
           {String(index + 1).padStart(2, "0")} / {String(cases.length).padStart(2, "0")}
         </span>
       </Link>

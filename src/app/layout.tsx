@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     siteName: "CONNECTAR",
     title: "CONNECTAR — Nós projetamos o que conecta.",
     description:
-      "Sete produtos em produção, cinco setores, uma fintech própria.",
+      "Seis produtos em produção, cinco setores, uma fintech própria.",
   },
   twitter: { card: "summary_large_image" },
 };

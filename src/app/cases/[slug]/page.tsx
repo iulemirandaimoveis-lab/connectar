@@ -2,7 +2,8 @@ import { ViewTransition } from "react";
 import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CaseArt } from "@/components/CaseArt";
+import Image from "next/image";
+import { CaseShots, shots } from "@/components/CaseShots";
 import { cases, formatLaunch, getCase } from "@/data/cases";
 
 export const dynamicParams = false;
@@ -73,8 +74,8 @@ export default async function CasePage({ params }: PageProps<"/cases/[slug]">) {
         </header>
 
         <ViewTransition name={`art-${c.slug}`} share="morph" default="none">
-          <div className="aspect-[16/10] overflow-hidden rounded-[1.75rem] md:aspect-[21/9]">
-            <CaseArt c={c} className="h-full w-full" />
+          <div className="relative aspect-[16/11] md:aspect-[16/10]">
+            <CaseShots c={c} priority showMobile={false} sizes="(min-width: 1440px) 1360px, 100vw" />
           </div>
         </ViewTransition>
 
@@ -83,6 +84,17 @@ export default async function CasePage({ params }: PageProps<"/cases/[slug]">) {
             <section aria-labelledby="desafio" className="md:col-span-5">
               <h2 id="desafio" className="text-sm opacity-60">O desafio</h2>
               <p className="display-m mt-4 text-[clamp(1.5rem,2.4vw,2.125rem)]">{c.challenge}</p>
+
+              <div className="mt-12 w-[58%] max-w-[260px] overflow-hidden rounded-[1.6rem] bg-black p-[6px] shadow-[0_24px_60px_-20px_rgb(0_0_0/0.6)] ring-1 ring-current/15">
+                <Image
+                  src={shots(c.slug).mobile}
+                  alt={`${c.name} no celular`}
+                  width={780}
+                  height={1688}
+                  sizes="260px"
+                  className="h-auto w-full rounded-[1.25rem]"
+                />
+              </div>
 
               <p className="mt-12 flex items-baseline gap-4">
                 <span
