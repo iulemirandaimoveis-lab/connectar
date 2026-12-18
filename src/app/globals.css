@@ -1,186 +1,206 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-:root {
-  /* Fundos */
-  --bg-primary: #08080A;
-  --bg-secondary: #060606;
-  --bg-surface: #0E0E10;
-  --bg-elevated: #141416;
+/* ────────────────────────────────────────────────────────────
+   CONNECTAR — tokens
+   Fundo grafite quente extraído do logo Connecta Pay.
+   Âmbar Connecta é a única cor “ativa” da casa; as cores de cada
+   produto aparecem apenas nos cases, como informação.
+   ──────────────────────────────────────────────────────────── */
+@theme {
+  --color-ground: #1a1011;
+  --color-ground-deep: #120b0c;
+  --color-ground-lift: #251a1a;
+  --color-amber: #fbbc00;
+  --color-gold: #e5a72d;
+  --color-bone: #f3eee7;
+  --color-ash: #a39890;
+  --color-line: rgb(243 238 231 / 0.12);
 
-  /* Dourados — NUNCA usar como fundo, apenas acentos */
-  --gold: #E5A72D;
-  --gold-light: #F5AE22;
-  --gold-dark: #987232;
-  --gold-line: #745328;
-  --gold-glow: rgba(229, 167, 45, 0.15);
-  --gold-subtle: rgba(229, 167, 45, 0.06);
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 
-  /* Texto */
-  --text-primary: #FEFEFE;
-  --text-secondary: rgba(255, 255, 255, 0.4);
-  --text-muted: rgba(255, 255, 255, 0.25);
-  --text-ghost: rgba(255, 255, 255, 0.08);
-
-  /* Bordas */
-  --border: rgba(255, 255, 255, 0.06);
-  --border-gold: rgba(229, 167, 45, 0.3);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    color-scheme: dark;
+    background: var(--color-ground);
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5rem;
   }
 
   body {
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-    font-family: 'Outfit', sans-serif;
-  }
-
-  /* Noise texture overlay — film grain for premium analog feel */
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-    background-repeat: repeat;
+    background: var(--color-ground);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-feature-settings: "ss01", "cv11";
   }
 
   ::selection {
-    background-color: rgba(229, 167, 45, 0.25);
-    color: #FEFEFE;
+    background: var(--color-amber);
+    color: var(--color-ground-deep);
   }
 
-  ::-webkit-scrollbar {
-    width: 4px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: #08080A;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.08);
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
     border-radius: 2px;
   }
 
-  ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.15);
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 }
 
-/* Typography — v3 dramatic scale */
-@layer components {
-  /* Hero headline — cinematic scale like SpaceX */
-  .h1-hero {
-    font-size: clamp(2.5rem, 7vw, 6rem);
-    font-weight: 200;
-    letter-spacing: 0.02em;
-    line-height: 1.1;
-    color: var(--text-primary);
-  }
+/* ── Tipografia display: largura variável como material ───── */
+@utility display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 11vw, 10.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+  font-variation-settings: "wdth" 75, "opsz" 96;
+}
 
-  .h2-section {
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    font-weight: 200;
-    letter-spacing: 0.03em;
-    line-height: 1.15;
-  }
+@utility display-l {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6.4vw, 5.75rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  font-weight: 650;
+  font-variation-settings: "wdth" 80, "opsz" 96;
+}
 
-  .h3-card {
-    font-size: 1.25rem;
-    font-weight: 300;
-    letter-spacing: 0.05em;
-  }
+@utility display-m {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+  font-variation-settings: "wdth" 85, "opsz" 48;
+}
 
-  .body-text {
-    font-size: 1rem;
-    font-weight: 300;
-    line-height: 1.7;
-    color: var(--text-secondary);
-  }
+@utility measure {
+  max-width: 62ch;
+}
 
-  .label-text {
-    font-size: 0.75rem;
-    font-weight: 400;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gold);
-  }
-
-  .cta-text {
-    font-size: 0.875rem;
-    font-weight: 500;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-  }
-
-  /* Cinematic ambient gradients */
-  .golden-ambient {
-    background:
-      radial-gradient(ellipse 80% 60% at 20% 80%, rgba(229,167,45,0.06) 0%, transparent 70%),
-      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(245,174,34,0.04) 0%, transparent 60%),
-      var(--bg-primary);
-  }
-
-  /* Section fade-to-black bottom */
-  .section-fade-bottom {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 200px;
-    background: linear-gradient(180deg, transparent 0%, rgba(8,8,10,0.5) 60%, #08080A 100%);
-    pointer-events: none;
-    z-index: 1;
+/* ── Hero: o título “respira” em largura conforme a rolagem ──
+   CSS scroll-driven animation (progressive enhancement). */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-title {
+      animation: hero-breathe linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 90vh;
+    }
+    .hero-canvas {
+      animation: hero-recede linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100vh;
+    }
   }
 }
 
-/* Marquee animation */
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+@keyframes hero-breathe {
+  to {
+    font-variation-settings: "wdth" 100, "opsz" 96;
+    letter-spacing: -0.06em;
+    opacity: 0.15;
+  }
 }
 
-.animate-marquee {
-  animation: marquee 30s linear infinite;
+@keyframes hero-recede {
+  to {
+    opacity: 0.25;
+    transform: scale(0.94);
+  }
 }
 
-.animate-marquee:hover {
-  animation-play-state: paused;
+/* ── Cases empilhados ─────────────────────────────────────── */
+.case-plate {
+  --ground: #000;
+  --ink: #fff;
+  --accent: #fff;
+  background: var(--ground);
+  color: var(--ink);
 }
 
-/* Clip-path reveal for premium text animations */
-@keyframes clipReveal {
-  from { clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); }
-  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+
+/* ── View Transitions (React <ViewTransition>) ────────────── */
+::view-transition-group(.morph) {
+  animation-duration: 520ms;
+  animation-timing-function: var(--ease-out-expo);
 }
 
-/* CTA shine effect */
-@keyframes shine {
-  0% { left: -100%; }
-  100% { left: 100%; }
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
 }
 
-/* Reduced motion */
+@keyframes via-blur {
+  35% {
+    filter: blur(4px);
+  }
+}
+
+::view-transition-old(.fade-out) {
+  animation: 180ms ease-in both vt-fade-out;
+}
+::view-transition-new(.rise-in) {
+  animation: 420ms var(--ease-out-expo) 80ms both vt-rise-in;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* ── Filamento SVG (traço desenhado) ──────────────────────── */
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .draw {
+    animation: draw 2.4s var(--ease-out-expo) 0.2s forwards;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  .draw {
+    stroke-dashoffset: 0;
   }
+  html:active-view-transition * {
+    animation: none !important;
+  }
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
 
-  body::after {
-    display: none;
-  }
+/* Grão analógico muito sutil sobre o fundo */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }

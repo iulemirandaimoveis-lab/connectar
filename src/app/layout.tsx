@@ -1,63 +1,74 @@
-import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/react";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Geist } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { SITE_URL } from "@/data/site";
 import "./globals.css";
 
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin", "latin-ext"],
+  weight: "variable",
+  axes: ["wdth", "opsz"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
+
+const geist = Geist({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-geist",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://connectar-five.vercel.app"),
-  title: "CONNECTAR — Tecnologia Estratégica & CTO-as-a-Service",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "CONNECTAR — Engenharia de produto digital",
+    template: "%s · CONNECTAR",
+  },
   description:
-    "Liderança tecnológica sênior para empresas em crescimento. CTO-as-a-Service, consultoria em IA, arquitetura de sistemas.",
+    "A CONNECTAR projeta, constrói e opera produtos digitais: IMI, Mano Imóveis, Modular Swiss, Tracktor Green, Fazenda Lago São Francisco, Maromba Club — e é dona da Connecta Pay.",
   keywords: [
-    "CTO-as-a-Service",
-    "consultoria tecnologia",
-    "IA empresarial",
-    "arquitetura sistemas",
     "CONNECTAR",
+    "Connecta Pay",
+    "engenharia de produto",
+    "desenvolvimento Next.js",
+    "CTO as a Service",
+    "proptech",
+    "fintech",
   ],
-  authors: [{ name: "CONNECTAR" }],
   openGraph: {
-    title: "CONNECTAR — Tecnologia Estratégica",
-    description:
-      "CTO-as-a-Service para empresas que não podem errar.",
-    url: "https://connectar-five.vercel.app",
-    siteName: "CONNECTAR",
-    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
-    locale: "pt_BR",
     type: "website",
+    locale: "pt_BR",
+    siteName: "CONNECTAR",
+    title: "CONNECTAR — Nós projetamos o que conecta.",
+    description:
+      "Sete produtos em produção, cinco setores, uma fintech própria.",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "CONNECTAR — Tecnologia Estratégica",
-    description: "CTO-as-a-Service para empresas em crescimento.",
-  },
-  robots: { index: true, follow: true },
+  twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = {
+  themeColor: "#1a1011",
+  colorScheme: "dark",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body
-        className="font-brand"
-        style={{ fontFamily: "'Outfit', sans-serif" }}
-      >
-        {children}
+    <html lang="pt-BR" className={`${bricolage.variable} ${geist.variable}`}>
+      <body className="grain min-h-dvh">
+        <a
+          href="#conteudo"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-amber focus:px-4 focus:py-2 focus:text-ground-deep"
+        >
+          Pular para o conteúdo
+        </a>
+        <Header />
+        <main id="conteudo">{children}</main>
+        <Footer />
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
