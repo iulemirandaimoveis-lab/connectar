@@ -36,8 +36,6 @@ export type Case = {
   stack: string[];
   /** um número ou fato verificável do produto */
   fact: { value: string; label: string };
-  /** forma usada na arte generativa */
-  motif: "rings" | "grid" | "contours" | "tracks" | "lake" | "bars" | "orbit";
 };
 
 export const cases: Case[] = [
@@ -64,7 +62,6 @@ export const cases: Case[] = [
     ],
     stack: ["Next.js", "Supabase", "PWA", "i18n · 5 idiomas", "Vercel"],
     fact: { value: "5", label: "idiomas, incluindo árabe (RTL) e japonês" },
-    motif: "rings",
   },
   {
     slug: "mano-imoveis",
@@ -88,7 +85,6 @@ export const cases: Case[] = [
     ],
     stack: ["Next.js", "Supabase", "PWA", "Vercel"],
     fact: { value: "OS", label: "sistema operacional próprio por trás do portal" },
-    motif: "grid",
   },
   {
     slug: "modular-swiss",
@@ -110,7 +106,6 @@ export const cases: Case[] = [
     ],
     stack: ["React", "Vite", "Three.js", "Motion", "Lenis"],
     fact: { value: "383", label: "lotes mapeados no Alto Bellevue" },
-    motif: "contours",
   },
   {
     slug: "tracktor-green",
@@ -132,7 +127,6 @@ export const cases: Case[] = [
     ],
     stack: ["React", "Vite", "Motion", "Charts", "Lenis"],
     fact: { value: "10", label: "plataformas de máquinas no catálogo" },
-    motif: "tracks",
   },
   {
     slug: "fazenda-lago-sao-francisco",
@@ -154,7 +148,6 @@ export const cases: Case[] = [
     ],
     stack: ["Next.js", "OG dinâmico", "SEO técnico", "Vercel"],
     fact: { value: "4", label: "frentes num só site: estadia, mesa, eventos e museu" },
-    motif: "lake",
   },
   {
     slug: "maromba-club",
@@ -176,28 +169,6 @@ export const cases: Case[] = [
     ],
     stack: ["Next.js", "PagBank", "Auth", "PWA"],
     fact: { value: "5", label: "níveis no clube, de Bronze a Beast Mode" },
-    motif: "bars",
-  },
-  {
-    slug: "imi-atlantis",
-    name: "IMI Atlantis",
-    summary:
-      "Redesenho da experiência IMI: navegação enxuta, portfólio em destaque e USDT Pay no menu principal.",
-    sector: "Real estate & patrimônio",
-    place: "Recife · Dubai · EUA",
-    launched: "2026-01",
-    palette: { ground: "#0B1928", ink: "#EDE6D6", accent: "#C8A44A", second: "#060E18" },
-    challenge:
-      "Testar uma nova arquitetura de informação para a IMI sem tocar no produto em produção.",
-    built: [
-      "Menu reduzido com pagamento em USDT em primeiro nível",
-      "Carrossel de portfólio em tela cheia",
-      "Mesma base de serviços NBR, consultoria e curadoria",
-      "Infraestrutura compartilhada com a IMI principal",
-    ],
-    stack: ["Next.js", "Supabase", "PWA", "i18n"],
-    fact: { value: "2", label: "versões da IMI rodando em paralelo" },
-    motif: "orbit",
   },
 ];
 

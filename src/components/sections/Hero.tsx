@@ -9,7 +9,6 @@ const nodes = [
   { slug: "tracktor-green", label: "Tracktor Green" },
   { slug: "fazenda-lago-sao-francisco", label: "Lago São Francisco" },
   { slug: "maromba-club", label: "Maromba Club" },
-  { slug: "imi-atlantis", label: "IMI Atlantis" },
 ];
 
 export function Hero() {
